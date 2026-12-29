@@ -1,0 +1,24 @@
+services:
+  lumpaci-home:
+    build: .
+    container_name: lumpaci-home
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config/servers.json:/app/config/servers.json:ro
+    ports:
+      # Public Minecraft listener -> point Tailscale Funnel ONLY here
+      - "127.0.0.1:8081:8081"
+      # Private Homelab + unified Minecraft listener -> point Nginx Proxy Manager / Tailscale Serve here (tailnet only)
+      - "127.0.0.1:8082:8082"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # If Crafty Controller or OpenResty/NPM share a Docker network, attach it here:
+    # networks:
+    #   - default
+    #   - proxy
+
+# networks:
+#   proxy:
+#     external: true

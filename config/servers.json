@@ -1,0 +1,384 @@
+{
+  "$schema": "./servers.schema.json",
+  "servers": [
+    {
+      "id": "survival",
+      "name": "Lumpacivagabundus Survival",
+      "description": {
+        "en": "Friendly Vanilla+ survival world.",
+        "cs": "P\u0159\u00e1telsk\u00fd Vanilla+ survival sv\u011bt."
+      },
+      "address": "tickets-programmer.gl.at.ply.gg:61909",
+      "alternateAddress": "tickets-programmer.gl.joinmc.link",
+      "minecraftVersion": "26.1.2",
+      "loader": "Fabric",
+      "craftyServerId": "",
+      "mods": [
+        {
+          "name": "Armored Elytra",
+          "category": "gameplay",
+          "file": "armored-elytra-1.13.0.jar",
+          "url": "https://modrinth.com/datapack/elytra-armor",
+          "desc": {
+            "en": "Combine an elytra and chestplate in an anvil. Enchantments stay and both work at once. Install the client mod for proper rendering.",
+            "cs": "V kovadlin\u011b spoj\u00ed\u0161 elytru a chestplate. Enchanty z\u016fst\u00e1vaj\u00ed a funguje to jako oboj\u00ed z\u00e1rove\u0148. S client modem se i spr\u00e1vn\u011b renderuje."
+          }
+        },
+        {
+          "name": "Stats Command",
+          "category": "gameplay",
+          "file": "stats-command-1.1.0.jar",
+          "url": "https://modrinth.com/mod/stats-command",
+          "desc": {
+            "en": "Shows top-10 server leaderboards privately in chat via /stats top [category] [statistic] <page>.",
+            "cs": "Sleduje statistiky a uk\u00e1\u017ee top 10 v chatu (jen tob\u011b) pomoc\u00ed /stats top [category] [statistic] <page>."
+          }
+        },
+        {
+          "name": "Snow Under Trees",
+          "category": "gameplay",
+          "file": "SnowUnderTrees-2.7.6+26.1.jar",
+          "url": "https://modrinth.com/mod/snow-under-trees-remastered",
+          "desc": {
+            "en": "Allows snow layers to accumulate naturally beneath tree canopies.",
+            "cs": "Sn\u00edh napad\u00e1 p\u0159irozen\u011b i pod stromy."
+          }
+        },
+        {
+          "name": "No Expensive",
+          "category": "gameplay",
+          "file": "verify-not-in-mods-list",
+          "url": "https://modrinth.com/mod/noexpensive",
+          "verify": true,
+          "desc": {
+            "en": "Listed in the Discord guide to remove the anvil XP level cap (not present in the attached MC_mods_list.txt \u2014 confirm if active).",
+            "cs": "Uvedeno v Discord n\u00e1vodu pro odstran\u011bn\u00ed limitu ceny v kovadlin\u011b (nen\u00ed v p\u0159ilo\u017een\u00e9m MC_mods_list.txt \u2014 ov\u011b\u0159it)."
+          }
+        },
+        {
+          "name": "Simple Voice Chat",
+          "category": "support",
+          "file": "voicechat-fabric-2.6.17+26.1.2.jar",
+          "url": "https://modrinth.com/plugin/simple-voice-chat",
+          "desc": {
+            "en": "Proximity voice chat & groups server backend.",
+            "cs": "Serverov\u00e1 podpora pro proximity voice chat a skupiny."
+          }
+        },
+        {
+          "name": "Voice Chat Interaction",
+          "category": "support",
+          "file": "vcinteraction-fabric-1.0.8+26.1.2.jar",
+          "url": "https://modrinth.com/mod/voice-chat-interaction",
+          "desc": {
+            "en": "Lets voice chat sound trigger skulk sensors and wardens.",
+            "cs": "Interakce voice chatu se sculk senzory."
+          }
+        },
+        {
+          "name": "ItemSwapper",
+          "category": "support",
+          "file": "itemswapper-fabric-0.10.1-mc26.1.jar",
+          "url": "https://modrinth.com/plugin/itemswapper",
+          "desc": {
+            "en": "Server companion for the ItemSwapper radial inventory helper.",
+            "cs": "Serverov\u00e1 podpora pro mod ItemSwapper."
+          }
+        },
+        {
+          "name": "Xaero's Minimap",
+          "category": "support",
+          "file": "xaerominimap-fabric-26.1.2-25.3.12.jar",
+          "url": "https://modrinth.com/mod/xaeros-minimap",
+          "desc": {
+            "en": "Syncs server rules (entity radar & cave mode disabled).",
+            "cs": "Serverov\u00e9 nastaven\u00ed (entity radar a cave mode zak\u00e1z\u00e1ny)."
+          }
+        },
+        {
+          "name": "Xaero's World Map",
+          "category": "support",
+          "file": "xaeroworldmap-fabric-26.1.2-1.40.16.jar",
+          "url": "https://modrinth.com/mod/xaeros-world-map",
+          "desc": {
+            "en": "Server-side support for Xaero world map.",
+            "cs": "Serverov\u00e1 podpora pro Xaero World Map."
+          }
+        },
+        {
+          "name": "JourneyMap",
+          "category": "support",
+          "file": "journeymap-fabric-26.1.2-6.0.0-beta.76.jar",
+          "url": "https://modrinth.com/mod/journeymap",
+          "desc": {
+            "en": "Optional alternative map mod support.",
+            "cs": "Alternativn\u00ed mapov\u00fd mod."
+          }
+        },
+        {
+          "name": "Do a Barrel Roll",
+          "category": "support",
+          "file": "do_a_barrel_roll-fabric-3.8.4+26.1.jar",
+          "url": "https://modrinth.com/mod/do-a-barrel-roll",
+          "desc": {
+            "en": "Allows unrestricted elytra roll physics if you use the client mod.",
+            "cs": "Podpora pro vylep\u0161en\u00e9 l\u00e9t\u00e1n\u00ed s elytrou."
+          }
+        },
+        {
+          "name": "AppleSkin",
+          "category": "support",
+          "file": "appleskin-fabric-mc26.1-3.0.9.jar",
+          "url": "https://modrinth.com/mod/appleskin",
+          "desc": {
+            "en": "Syncs exact saturation & exhaustion values for AppleSkin clients.",
+            "cs": "Synchronizace saturace a hladu pro AppleSkin na klientu."
+          }
+        },
+        {
+          "name": "Distant Horizons",
+          "category": "support",
+          "file": "DistantHorizons-3.0.3-b-26.1.2-fabric-neoforge.jar",
+          "url": "https://modrinth.com/mod/distanthorizons",
+          "desc": {
+            "en": "Streams distant terrain LODs directly from the server.",
+            "cs": "Serverov\u00e9 generov\u00e1n\u00ed a pos\u00edl\u00e1n\u00ed vzd\u00e1len\u00fdch LOD chunk\u016f."
+          }
+        },
+        {
+          "name": "Fabric API",
+          "category": "optimization",
+          "file": "fabric-api-0.148.2+26.1.2.jar",
+          "url": "https://modrinth.com/mod/fabric-api",
+          "desc": {
+            "en": "Core Fabric modding API.",
+            "cs": "Z\u00e1kladn\u00ed API pro Fabric mody."
+          }
+        },
+        {
+          "name": "Lithium",
+          "category": "optimization",
+          "file": "lithium-fabric-0.24.2+mc26.1.2.jar",
+          "url": "https://modrinth.com/mod/lithium",
+          "desc": {
+            "en": "General server game-logic optimization.",
+            "cs": "Optimalizace hern\u00ed logiky serveru."
+          }
+        },
+        {
+          "name": "C2ME",
+          "category": "optimization",
+          "file": "c2me-fabric-mc26.1.2-0.3.7+alpha.0.68.jar",
+          "url": "https://modrinth.com/mod/c2me-fabric",
+          "desc": {
+            "en": "Multi-threaded chunk loading, generation & I/O.",
+            "cs": "V\u00edcevl\u00e1knov\u00e9 na\u010d\u00edt\u00e1n\u00ed a generov\u00e1n\u00ed chunk\u016f."
+          }
+        },
+        {
+          "name": "FerriteCore",
+          "category": "optimization",
+          "file": "ferritecore-9.0.0-fabric.jar",
+          "url": "https://modrinth.com/mod/ferrite-core",
+          "desc": {
+            "en": "Reduces memory usage across blockstates and models.",
+            "cs": "Sni\u017euje spot\u0159ebu RAM."
+          }
+        },
+        {
+          "name": "Krypton",
+          "category": "optimization",
+          "file": "krypton-0.3.0.jar",
+          "url": "https://modrinth.com/mod/krypton",
+          "desc": {
+            "en": "Optimizes the Minecraft networking stack.",
+            "cs": "Optimalizuje s\u00ed\u0165ovou komunikaci."
+          }
+        },
+        {
+          "name": "ServerCore",
+          "category": "optimization",
+          "file": "servercore-fabric-1.5.16+26.1.jar",
+          "url": "https://modrinth.com/mod/servercore",
+          "desc": {
+            "en": "Dynamic performance tweaks for TPS stability.",
+            "cs": "Lad\u011bn\u00ed v\u00fdkonu pro stabiln\u00ed TPS."
+          }
+        },
+        {
+          "name": "Alternate Current",
+          "category": "optimization",
+          "file": "alternate-current-mc26.1-1.9.0.jar",
+          "url": "https://modrinth.com/mod/alternate-current",
+          "desc": {
+            "en": "Faster, lag-friendly redstone dust updates.",
+            "cs": "Rychlej\u0161\u00ed a \u00fasporn\u011bj\u0161\u00ed redstone."
+          }
+        },
+        {
+          "name": "ImFast",
+          "category": "optimization",
+          "file": "imfast 26.1.2 Fabric-1.0.3.jar",
+          "url": null,
+          "desc": {
+            "en": "Additional server performance optimization.",
+            "cs": "Dopl\u0148kov\u00e1 optimalizace v\u00fdkonu serveru."
+          }
+        },
+        {
+          "name": "Cicada Lib",
+          "category": "optimization",
+          "file": "cicada-lib-0.15.1+26.1.jar",
+          "url": "https://modrinth.com/mod/cicada",
+          "desc": {
+            "en": "Shared library dependency.",
+            "cs": "Sd\u00edlen\u00e1 knihovna pro ostatn\u00ed mody."
+          }
+        },
+        {
+          "name": "MRU",
+          "category": "optimization",
+          "file": "mru-1.0.28+lts+26.1-fabric.jar",
+          "url": "https://modrinth.com/mod/mru",
+          "desc": {
+            "en": "Shared utility library dependency.",
+            "cs": "Sd\u00edlen\u00e1 knihovna."
+          }
+        },
+        {
+          "name": "LuckPerms",
+          "category": "admin",
+          "file": "LuckPerms-Fabric-5.5.42.jar",
+          "url": "https://modrinth.com/plugin/luckperms",
+          "desc": {
+            "en": "Permission management system.",
+            "cs": "Spr\u00e1va opr\u00e1vn\u011bn\u00ed na serveru."
+          }
+        },
+        {
+          "name": "Vanilla Permissions",
+          "category": "admin",
+          "file": "vanilla-permissions-0.3.5+26.1.jar",
+          "url": "https://modrinth.com/mod/vanilla-permissions",
+          "desc": {
+            "en": "Permission nodes for vanilla commands.",
+            "cs": "Opr\u00e1vn\u011bn\u00ed pro vanilla p\u0159\u00edkazy."
+          }
+        },
+        {
+          "name": "Chunky",
+          "category": "admin",
+          "file": "Chunky-Fabric-1.5.3.jar",
+          "url": "https://modrinth.com/plugin/chunky",
+          "desc": {
+            "en": "World pre-generation to reduce exploration lag.",
+            "cs": "P\u0159edgenerov\u00e1n\u00ed sv\u011bta proti lag\u016fm p\u0159i objevov\u00e1n\u00ed."
+          }
+        },
+        {
+          "name": "EasyAuth",
+          "category": "admin",
+          "file": "easyauth-mc26.1-3.4.3-SNAPSHOT.48.jar",
+          "url": "https://modrinth.com/mod/easyauth",
+          "desc": {
+            "en": "Local account login (/register & /login) for non-premium players.",
+            "cs": "P\u0159ihla\u0161ov\u00e1n\u00ed offline hr\u00e1\u010d\u016f bez placen\u00e9ho Minecraftu (/register a /login)."
+          }
+        }
+      ],
+      "datapacks": [
+        {
+          "name": "AFK Display",
+          "file": "afk display v1.1.16 (MC 26.1).zip",
+          "desc": {
+            "en": "Shows who is AFK in Tab after 5 minutes of inactivity.",
+            "cs": "V Tabu je vid\u011bt, kdo je AFK (po 5 minut\u00e1ch neaktivity)."
+          }
+        },
+        {
+          "name": "Armor Statues",
+          "file": "armor statues v2.8.22 (MC 26.1).zip",
+          "desc": {
+            "en": "Pose custom armor stands. Name a written book \"Statues\" to get the control book.",
+            "cs": "Umo\u017e\u0148uje d\u011blat sochy z armor stand\u016f. Pojmenuj written book \"Statues\"."
+          },
+          "extraUrl": "https://www.youtube.com/watch?v=nV9-_RacnoI",
+          "extraLabel": {
+            "en": "Video tutorial",
+            "cs": "Video tutori\u00e1l"
+          }
+        },
+        {
+          "name": "Coordinates HUD",
+          "file": "coordinates hud v1.2.17 (MC 26.1).zip",
+          "desc": {
+            "en": "Shows coordinates & in-game time above the hotbar. Toggle with /trigger ch_toggle. (Hides some sleep actionbar messages.)",
+            "cs": "Zobrazuje sou\u0159adnice a hern\u00ed \u010das nad hotbarem. P\u0159epnut\u00ed: /trigger ch_toggle. (Skr\u00fdv\u00e1 n\u011bkter\u00e9 zpr\u00e1vy o span\u00ed.)"
+          }
+        },
+        {
+          "name": "Double Shulker Shells",
+          "file": "double shulker shells v1.3.16 (MC 26.1).zip",
+          "desc": {
+            "en": "Shulkers drop two shells because they have two.",
+            "cs": "Z shulker\u016f padaj\u00ed dv\u011b shellky, proto\u017ee maj\u00ed dv\u011b."
+          }
+        },
+        {
+          "name": "Durability Ping",
+          "file": "durability ping v1.1.17 (MC 26.1).zip",
+          "desc": {
+            "en": "Warns you when a tool falls below 10% durability. Configure with /trigger duraPing.",
+            "cs": "Upozorn\u00ed, kdy\u017e m\u00e1 n\u00e1stroj m\u00e9n\u011b ne\u017e 10 % v\u00fddr\u017ee. Nastaven\u00ed: /trigger duraPing."
+          }
+        },
+        {
+          "name": "Fast Leaf Decay",
+          "file": "fast leaf decay v2.0.21 (MC 26.1).zip",
+          "desc": {
+            "en": "Leaves from chopped trees decay much faster.",
+            "cs": "Listy z pok\u00e1cen\u00fdch strom\u016f opad\u00e1vaj\u00ed mnohem rychleji."
+          }
+        },
+        {
+          "name": "More Mob Heads",
+          "file": "more mob heads v2.19.0 (MC 26.1).zip",
+          "desc": {
+            "en": "Mobs have a chance to drop their head when killed.",
+            "cs": "Z mob\u016f m\u016f\u017ee padnout jejich hlava."
+          }
+        },
+        {
+          "name": "Player Head Drops",
+          "file": "player head drops v1.1.16 (MC 26.1).zip",
+          "desc": {
+            "en": "Players drop their head when killed by another player.",
+            "cs": "Z hr\u00e1\u010de padne jeho hlava, kdy\u017e ho zabije jin\u00fd hr\u00e1\u010d."
+          }
+        },
+        {
+          "name": "Wandering Trades",
+          "file": "wandering trades v1.7.15 (MC 26.1).zip",
+          "desc": {
+            "en": "Wandering traders also offer decorative mini-blocks.",
+            "cs": "Wandering trade\u0159i prod\u00e1vaj\u00ed dekorativn\u00ed minibloky."
+          }
+        },
+        {
+          "name": "XP Bottling",
+          "file": "xp bottling v1.1.17 (MC 26.1).zip",
+          "desc": {
+            "en": "Right-click an enchanting table with an empty glass bottle to store XP.",
+            "cs": "Prav\u00e9 tla\u010d\u00edtko na enchanting table s lahvi\u010dkou ulo\u017e\u00ed XP do lahvi\u010dky."
+          }
+        }
+      ],
+      "allowedClients": [
+        "vanilla",
+        "recommended",
+        "performance",
+        "full"
+      ]
+    }
+  ]
+}
