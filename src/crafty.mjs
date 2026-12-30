@@ -40,7 +40,11 @@ function deriveState(data) {
   if (data.crashed) return 'crashed';
   if (data.updating) return 'updating';
   if (data.waiting_start) return 'starting';
-  return data.running ? 'online' : 'offline';
+  if (!data.running) return 'offline';
+  // int_ping_results === 'True' means Crafty's internal Minecraft ping succeeded.
+  // If it's not 'True', the process may be up but the server isn't ready yet.
+  if (data.int_ping_results !== 'True') return 'starting';
+  return 'online';
 }
 
 function demoStatus(server) {
@@ -70,13 +74,17 @@ export function createCraftyClient(config) {
       const data = payload?.data ?? {};
       const state = deriveState(data);
       const players = parsePlayers(data.players);
-      const online = Number.isFinite(Number(data.online)) ? Number(data.online) : players.length;
+      // int_ping_results !== 'True' means Crafty could not reach the Minecraft server
+      // internally: online/max/players/version are fake zeros/'False', not real values.
+      const pingOk = data.int_ping_results === 'True';
+      const realOnline = pingOk ? (Number.isFinite(Number(data.online)) ? Number(data.online) : players.length) : null;
+      const realMax = pingOk && Number.isFinite(Number(data.max)) && data.max > 0 ? Number(data.max) : null;
       return {
         source: 'crafty', configured: true, state,
-        online: state === 'online' ? online : 0,
-        maxPlayers: Number.isFinite(Number(data.max)) && Number(data.max) > 0 ? Number(data.max) : null,
+        online: state === 'online' ? realOnline : 0,
+        maxPlayers: realMax,
         players: state === 'online' ? players : [],
-        version: data.version && data.version !== 'False' ? String(data.version) : server.minecraftVersion,
+        version: (state === 'online' && data.version && data.version !== 'False') ? String(data.version) : server.minecraftVersion,
         loader: server.loader,
         updatedAt: new Date().toISOString(),
         metrics: {

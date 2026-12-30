@@ -221,11 +221,9 @@ function renderStatusPanel() {
 
   const stateLabel = t(`state_${s.state}`) || s.state;
   const playersVal =
-    s.online !== null && s.maxPlayers !== null
+    s.state === 'online' && s.online !== null && s.maxPlayers !== null
       ? `${s.online} / ${s.maxPlayers}`
-      : s.online !== null
-        ? String(s.online)
-        : '—';
+      : '—';
 
   const playersBlock =
     s.state === 'online'
