@@ -128,7 +128,7 @@ services:
       CRAFTY_TOKEN:
       CRAFTY_LINK_URL: https://crafty.internal
       # Service URLs shown as links (browser-facing, tailnet names)
-      SERVICE_ADMIN_URL: https://admin.internal
+      SERVICE_ADMIN_URL: https://panel.internal
       SERVICE_SNAPOTTER_URL: https://snapotter.internal
       # Optional probe URLs (server-side health checks; leave empty to reuse the URL above)
       SERVICE_ADMIN_PROBE_URL:

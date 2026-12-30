@@ -18,9 +18,11 @@ const TEXT = {
     adminLink: 'Admin', craftyStatus: 'Crafty',
     players: 'players', version: 'Version', address: 'Address',
     restricted: 'Restricted — not accessible for anyone.',
-    sambaTitle: 'Samba guide', sambaText: 'This section is reserved for the share names, permissions, and connection steps once Samba is set up.',
-    windows: 'Windows', mac: 'macOS', linux: 'Linux',
-    sambaWindows: '\\\\lumpacivagabundus\\<share>', sambaMac: 'smb://lumpacivagabundus/<share>', sambaLinux: 'gio mount smb://lumpacivagabundus/<share>',
+    sambaTitle: 'File sharing', sambaText: 'Connect to the shared folders on your home server over SMB.',
+    windows: 'Windows', macLinux: 'macOS / Linux',
+    sambaWindows: '\\\\lumpacivagabundus\\<share>', sambaMacLinux: 'smb://lumpacivagabundus/<share>',
+    sambaPaths: 'Available paths', sambaPathFamily: '/family', sambaPathFilms: '/films', sambaPathUser: '/<username>',
+    sambaWeb: 'Web interface (IceWhale Files)',
     footerLeft: `${config.siteName} · Tailnet`, footerRight: 'Private dashboard',
   },
   cs: {
@@ -39,9 +41,11 @@ const TEXT = {
     adminLink: 'Admin', craftyStatus: 'Crafty',
     players: 'hráčů', version: 'Verze', address: 'Adresa',
     restricted: 'Omezeno — není přístupné pro nikoho.',
-    sambaTitle: 'Návod k Sambě', sambaText: 'Po nastavení Samby sem doplníme názvy sdílení, oprávnění a návod na připojení.',
-    windows: 'Windows', mac: 'macOS', linux: 'Linux',
-    sambaWindows: '\\\\lumpacivagabundus\\<sdílení>', sambaMac: 'smb://lumpacivagabundus/<sdílení>', sambaLinux: 'gio mount smb://lumpacivagabundus/<sdílení>',
+    sambaTitle: 'Sdílení souborů', sambaText: 'Připojte se ke sdíleným složkám na vašem domácím serveru přes SMB.',
+    windows: 'Windows', macLinux: 'macOS / Linux',
+    sambaWindows: '\\\\lumpacivagabundus\\<sdílení>', sambaMacLinux: 'smb://lumpacivagabundus/<sdílení>',
+    sambaPaths: 'Dostupné cesty', sambaPathFamily: '/family', sambaPathFilms: '/films', sambaPathUser: '/<uživatel>',
+    sambaWeb: 'Webové rozhraní (IceWhale Files)',
     footerLeft: `${config.siteName} · Tailnet`, footerRight: 'Soukromý dashboard',
   },
 };
@@ -98,7 +102,7 @@ function renderMinecraftPanel(svc) {
 }
 function renderServicePanel(id) {
   if (id === 'minecraft') return renderMinecraftPanel(service(id));
-  if (id === 'samba') return `<div class="dashboard-panel stack-md"><div class="service-head"><div class="stack-sm"><span class="stat-label">${esc(t('panel_samba'))}</span><h2 class="section-title">${esc(t('sambaTitle'))}</h2><p class="section-sub">${esc(t('sambaText'))}</p></div><span class="badge badge-warn">${esc(t('status_planned'))}</span></div><div class="grid-3">${[['windows', 'sambaWindows'], ['mac', 'sambaMac'], ['linux', 'sambaLinux']].map(([name, value]) => `<div class="stat-tile"><span class="stat-label">${esc(t(name))}</span><code style="word-break:break-all">${esc(t(value))}</code></div>`).join('')}</div></div>`;
+  if (id === 'samba') return `<div class="dashboard-panel stack-md"><div class="service-head"><div class="stack-sm"><span class="stat-label">${esc(t('panel_samba'))}</span><h2 class="section-title">${esc(t('sambaTitle'))}</h2><p class="section-sub">${esc(t('sambaText'))}</p></div></div><div class="grid-2"><div class="stat-tile"><span class="stat-label">${esc(t('windows'))}</span><code style="word-break:break-all">${esc(t('sambaWindows'))}</code></div><div class="stat-tile"><span class="stat-label">${esc(t('macLinux'))}</span><code style="word-break:break-all">${esc(t('sambaMacLinux'))}</code></div></div><div class="stat-tile"><span class="stat-label">${esc(t('sambaPaths'))}</span><div class="row-wrap">${['sambaPathFamily', 'sambaPathFilms', 'sambaPathUser'].map((key) => `<code style="word-break:break-all">${esc(t(key))}</code>`).join('')}</div></div><div class="hero-actions"><a class="btn btn-primary" href="https://panel.internal/modules/icewhale_files" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(t('sambaWeb'))}</span></a></div></div>`;
   const svc = service(id);
   const status = svc?.status || 'unknown';
   const title = svc?.name || t(`panel_${id}`);

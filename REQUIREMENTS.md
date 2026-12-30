@@ -4,17 +4,17 @@
 - Homeserver hostname: `lumpacivagabundus`
 - OpenClaw runs in a Docker container on `lumpacivagabundus`.
 - Crafty Controller runs in another Docker container on the same host.
-- Reverse proxy detected on Docker host port 80: `openresty` (301 redirect to HTTPS for `crafty.internal`, `snapotter.internal`, `admin.internal`). Port `8443` on `host.docker.internal` is Pi-hole v6 (`pi.hole`), not Crafty.
+- Reverse proxy detected on Docker host port 80: `openresty` (301 redirect to HTTPS for `crafty.internal`, `snapotter.internal`, `panel.internal`). Port `8443` on `host.docker.internal` is Pi-hole v6 (`pi.hole`), not Crafty.
 
 ## Core Requirements
 1. **Two pages sharing one unified design and experience**
    - **Minecraft page**: safe to expose publicly via **Tailscale Funnel**.
    - **Homelab page**: accessible **only on the tailnet** (never exposed via Funnel).
    - When accessed from the tailnet, both pages look and behave like a single unified site (shared header/navigation/design system).
-   - When accessed from outside (Tailscale Funnel), **only the Minecraft page** is visible — zero links, routes, API responses, or internal hostnames referencing the homelab page, `admin.internal`, `snapotter.internal`, `crafty.internal`, or Samba.
+   - When accessed from outside (Tailscale Funnel), **only the Minecraft page** is visible — zero links, routes, API responses, or internal hostnames referencing the homelab page, `panel.internal`, `snapotter.internal`, `crafty.internal`, or Samba.
 2. **Homelab page (tailnet only)**
    - Live status and links to:
-     - `admin.internal` — clearly marked as restricted (**not accessible for anyone**)
+     - `panel.internal` — clearly marked as restricted (**not accessible for anyone**)
      - `snapotter.internal`
      - Minecraft page (`/minecraft`)
    - Placeholder section for **Samba setup & connection guide** (to be filled in later).

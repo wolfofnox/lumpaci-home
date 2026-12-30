@@ -116,7 +116,7 @@ export function loadConfig() {
     },
 
     services: {
-      adminUrl: process.env.SERVICE_ADMIN_URL || 'https://admin.internal',
+      adminUrl: process.env.SERVICE_ADMIN_URL || 'https://panel.internal',
       adminProbeUrl: process.env.SERVICE_ADMIN_PROBE_URL || '',
       snapotterUrl: process.env.SERVICE_SNAPOTTER_URL || 'https://snapotter.internal',
       snapotterProbeUrl: process.env.SERVICE_SNAPOTTER_PROBE_URL || process.env.SERVICE_SNAPOTTER_URL || 'https://snapotter.internal',

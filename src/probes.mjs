@@ -72,7 +72,7 @@ export function createHomelabProber(config, craftyClient) {
         status: craftyProbe.status, latencyMs: craftyProbe.latencyMs, httpCode: craftyProbe.httpCode,
       },
       {
-        id: 'admin', name: 'Admin Panel', displayHost: 'admin.internal',
+        id: 'admin', name: 'Admin Panel', displayHost: 'panel.internal',
         href: null, external: false, access: 'restricted',
         status: config.services.adminProbeUrl ? adminProbe.status : 'restricted',
         latencyMs: adminProbe.latencyMs, httpCode: adminProbe.httpCode,

@@ -10,7 +10,7 @@ The Tailnet dashboard uses service tabs rather than a grid of cards. The separat
 
 Outside on Tailscale Funnel, **only port `8081`** is exposed:
 - `/homelab`, `/minecraft`, `/assets/homelab.js`, and `/api/homelab/status` all return `404`.
-- Internal hostnames (`crafty.internal`, `snapotter.internal`, `admin.internal`) are **never included** in the public HTML, JS, or API responses.
+- Internal hostnames (`crafty.internal`, `snapotter.internal`, `panel.internal`) are **never included** in the public HTML, JS, or API responses.
 - Crafty API credentials stay strictly server-side in `.env`.
 - The EasyAuth global registration password from the Discord guide is intentionally omitted.
 
@@ -213,7 +213,7 @@ services:
       CRAFTY_TOKEN:
       CRAFTY_LINK_URL: https://crafty.internal
       # Service URLs shown as links (browser-facing, tailnet names)
-      SERVICE_ADMIN_URL: https://admin.internal
+      SERVICE_ADMIN_URL: https://panel.internal
       SERVICE_SNAPOTTER_URL: https://snapotter.internal
       # Optional probe URLs (server-side health checks; leave empty to reuse the URL above)
       SERVICE_ADMIN_PROBE_URL:
@@ -262,6 +262,6 @@ Set `CRAFTY_URL` to the host:port where Crafty Controller is reachable from the 
 The URLs shown as links are separate from the probe URLs. The default `*.internal` names may not resolve inside Docker (the current OpenClaw container cannot resolve them). For reliable status checks, set `SERVICE_SNAPOTTER_PROBE_URL` and `SERVICE_CRAFTY_PROBE_URL` to addresses reachable from the homepage container, such as the services' Docker-network names and ports; keep `SERVICE_SNAPOTTER_URL` and `CRAFTY_LINK_URL` as the browser-facing tailnet URLs. The probe treats HTTP 2xx/3xx/401/403 as reachable; use service-specific direct URLs if you need an application-level health check.
 
 ## Notes
-- `admin.internal` is marked **Restricted / Not accessible** with a disabled button and no probe unless `SERVICE_ADMIN_PROBE_URL` is explicitly set.
+- `panel.internal` is marked **Restricted / Not accessible** with a disabled button and no probe unless `SERVICE_ADMIN_PROBE_URL` is explicitly set.
 - `noexpensive` is flagged with a **Verify** badge because it was mentioned in `mc info DC.md` but not present in `MC_mods_list.txt`.
 - Samba placeholder appears as a tab in the private Tailnet dashboard (`public/assets/homelab.js`).

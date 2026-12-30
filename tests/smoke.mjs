@@ -22,7 +22,7 @@ function request(port, reqPath) {
 const forbiddenPublicStrings = [
   'crafty.internal',
   'snapotter.internal',
-  'admin.internal',
+  'panel.internal',
   'homelab.js',
   'nav.homelab',
   'Samba',
@@ -41,7 +41,7 @@ const { publicServer, privateServer, listeners } = await startServers({
     linkUrl: 'https://crafty.internal',
   },
   services: {
-    adminUrl: 'https://admin.internal',
+    adminUrl: 'https://panel.internal',
     adminProbeUrl: '',
     snapotterUrl: 'https://snapotter.internal',
     snapotterProbeUrl: '',
