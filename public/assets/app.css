@@ -629,11 +629,27 @@
   .admin-link {
     color: var(--text);
     font-weight: 620;
+    margin-left: auto;
   }
 
   .admin-link:hover {
     background: var(--bg-soft);
     color: var(--text);
+  }
+
+  .crafty-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .crafty-status .tab-status-dot {
+    width: 6px;
+    height: 6px;
   }
 
   @keyframes pulse {
