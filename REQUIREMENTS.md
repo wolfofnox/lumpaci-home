@@ -17,7 +17,7 @@
      - `panel.internal` — clearly marked as restricted (**not accessible for anyone**)
      - `snapotter.internal`
      - Minecraft page (`/minecraft`)
-   - Placeholder section for **Samba setup & connection guide** (to be filled in later).
+   - **File sharing** section: Windows and macOS/Linux SMB addresses, paths (`/family`, `/films`, `/<username>`), web interface link, change-password link, and a TCP-based Samba availability probe.
 3. **Minecraft page**
    - Live server status pulled server-side from **Crafty Controller** (API token never sent to browser).
    - Link to `crafty.internal` (**rendered only on the tailnet listener** so internal hostnames never leak publicly).
@@ -52,6 +52,6 @@
 - Whether `noexpensive` is intentionally installed (it appears in `mc info DC.md` but not in `MC_mods_list.txt`).
 - Default language preference (`CS` vs `EN` — both are implemented via toggle).
 - Whether `snapotter.internal` / `crafty.internal` use self-signed TLS certs (`ALLOW_INSECURE_TLS=true` option supported for internal health checks).
-- Samba share path, user setup, and connection instructions (later).
+- File sharing: Samba availability probe (TCP connect to host:445 via `SERVICE_SAMBA_PROBE_HOST`/`SERVICE_SAMBA_PROBE_PORT`).
 - Confirm public server address to display (`tickets-programmer.gl.joinmc.link` / `tickets-programmer.gl.at.ply.gg:61909`).
 - Decide whether player usernames should be shown publicly on the Minecraft status card or only player count.

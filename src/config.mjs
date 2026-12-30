@@ -122,6 +122,8 @@ export function loadConfig() {
       snapotterProbeUrl: process.env.SERVICE_SNAPOTTER_PROBE_URL || process.env.SERVICE_SNAPOTTER_URL || 'https://snapotter.internal',
       craftyUrl: process.env.CRAFTY_LINK_URL || 'https://crafty.internal',
       craftyProbeUrl: process.env.SERVICE_CRAFTY_PROBE_URL || process.env.CRAFTY_URL || 'https://crafty.internal',
+      sambaProbeHost: process.env.SERVICE_SAMBA_PROBE_HOST || '',
+      sambaProbePort: Number.parseInt(process.env.SERVICE_SAMBA_PROBE_PORT || '445', 10) || 445,
     },
   };
 }

@@ -134,6 +134,11 @@ services:
       SERVICE_ADMIN_PROBE_URL:
       SERVICE_SNAPOTTER_PROBE_URL:
       SERVICE_CRAFTY_PROBE_URL:
+      # Samba/file-sharing probe: TCP connect check against the ZimaOS host.
+      # 172.17.0.1 is the Docker bridge gateway (the host running Samba).
+      # Leave SERVICE_SAMBA_PROBE_HOST empty to hide the status dot.
+      SERVICE_SAMBA_PROBE_HOST: 172.17.0.1
+      SERVICE_SAMBA_PROBE_PORT: 445
       MC_ADMIN_CONTACT: "@wolfofnox"
       MC_PUBLIC_SHOW_PLAYERS: false
       MC_SERVERS_FILE: /app/config/servers.json

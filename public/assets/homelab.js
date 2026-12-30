@@ -72,6 +72,7 @@ function badgeClass(status) {
 function tabDot(id) {
   const svc = service(id);
   if (!svc) return '<span class="tab-status-dot badge-muted"></span>';
+  if (svc.status === 'not_configured') return '';
   return `<span class="tab-status-dot ${badgeClass(svc.status)}"></span>`;
 }
 function tabIcon(id) {

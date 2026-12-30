@@ -1,5 +1,23 @@
 import { httpRequest } from './crafty.mjs';
 
+async function probeTcp(host, port, { timeoutMs } = {}) {
+  const net = await import('node:net');
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const socket = net.connect({ host, port, timeout: timeoutMs });
+    socket.on('connect', () => {
+      const latencyMs = Date.now() - start;
+      socket.destroy();
+      resolve({ status: 'online', latencyMs });
+    });
+    socket.on('error', () => resolve({ status: 'offline', latencyMs: null }));
+    socket.on('timeout', () => {
+      socket.destroy();
+      resolve({ status: 'offline', latencyMs: null });
+    });
+  });
+}
+
 async function probeHttp(url, { timeoutMs, insecureTls }) {
   if (!url) return { status: 'not_configured', latencyMs: null, httpCode: null };
   const start = Date.now();
@@ -20,11 +38,14 @@ export function createHomelabProber(config, craftyClient) {
 
   async function collect() {
     const probeOpts = { timeoutMs: config.probeTimeoutMs, insecureTls: config.allowInsecureTls };
-    const [snapotterProbe, craftyProbe, mcStatuses, adminProbe] = await Promise.all([
+    const [snapotterProbe, craftyProbe, mcStatuses, adminProbe, sambaProbe] = await Promise.all([
       probeHttp(config.services.snapotterProbeUrl, probeOpts),
       probeHttp(config.services.craftyProbeUrl, probeOpts),
       Promise.all(config.minecraftServers.map((server) => craftyClient.getStatus({ surface: 'private', serverId: server.id }))),
       config.services.adminProbeUrl ? probeHttp(config.services.adminProbeUrl, probeOpts) : Promise.resolve({ status: 'restricted', latencyMs: null, httpCode: null }),
+      (config.services.sambaProbeHost && config.services.sambaProbePort)
+        ? probeTcp(config.services.sambaProbeHost, config.services.sambaProbePort, { timeoutMs: probeOpts.timeoutMs })
+        : Promise.resolve({ status: 'not_configured', latencyMs: null }),
     ]);
 
     const services = config.minecraftServers.map((server, index) => {
@@ -78,8 +99,9 @@ export function createHomelabProber(config, craftyClient) {
         latencyMs: adminProbe.latencyMs, httpCode: adminProbe.httpCode,
       },
       {
-        id: 'samba', name: 'Samba Share', displayHost: 'SMB · coming soon',
-        href: '#samba-guide', external: false, access: 'planned', status: 'planned', latencyMs: null,
+        id: 'samba', name: 'File sharing', displayHost: config.services.sambaProbeHost ? `${config.services.sambaProbeHost}:${config.services.sambaProbePort}` : 'SMB',
+        href: '#file-sharing', external: false, access: 'tailnet',
+        status: sambaProbe.status, latencyMs: sambaProbe.latencyMs,
       },
     );
 

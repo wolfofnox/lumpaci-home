@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { mcPing, parseHostPort } from './mcping.mjs';
 import https from 'node:https';
 
 export function httpRequest(urlString, { method = 'GET', headers = {}, timeoutMs = 4000, insecureTls = false } = {}) {
@@ -40,11 +41,10 @@ function deriveState(data) {
   if (data.crashed) return 'crashed';
   if (data.updating) return 'updating';
   if (data.waiting_start) return 'starting';
-  if (!data.running) return 'offline';
-  // int_ping_results === 'True' means Crafty's internal Minecraft ping succeeded.
-  // If it's not 'True', the process may be up but the server isn't ready yet.
-  if (data.int_ping_results !== 'True') return 'starting';
-  return 'online';
+  // Crafty's int_ping_results proved unreliable (reports 'False' for servers
+  // that are running and accepting players), so `running` is authoritative
+  // for the state. Player counts still require a real ping (see below).
+  return data.running ? 'online' : 'offline';
 }
 
 function demoStatus(server) {
@@ -74,17 +74,35 @@ export function createCraftyClient(config) {
       const data = payload?.data ?? {};
       const state = deriveState(data);
       const players = parsePlayers(data.players);
-      // int_ping_results !== 'True' means Crafty could not reach the Minecraft server
-      // internally: online/max/players/version are fake zeros/'False', not real values.
+      // Crafty's int_ping_results may be 'False' even when the server is running and accepting players.
+      // We use `running` for the state, but real player counts require a successful ping.
       const pingOk = data.int_ping_results === 'True';
-      const realOnline = pingOk ? (Number.isFinite(Number(data.online)) ? Number(data.online) : players.length) : null;
-      const realMax = pingOk && Number.isFinite(Number(data.max)) && data.max > 0 ? Number(data.max) : null;
+      let realOnline = pingOk ? (Number.isFinite(Number(data.online)) ? Number(data.online) : players.length) : null;
+      let realMax = pingOk && Number.isFinite(Number(data.max)) && data.max > 0 ? Number(data.max) : null;
+      let realPlayers = pingOk ? players : [];
+      let realVersion = (state === 'online' && data.version && data.version !== 'False') ? String(data.version) : server.minecraftVersion;
+
+      // Best-effort enrichment via direct Server List Ping when Crafty's ping is unavailable.
+      // Uses the server's `probeAddress` (fallback: `address`) so the app can reach it.
+      if (state === 'online' && !pingOk) {
+        const probeAddr = parseHostPort(server.probeAddress || server.address);
+        if (probeAddr) {
+          const slp = await mcPing(probeAddr.host, probeAddr.port, { timeoutMs: config.probeTimeoutMs });
+          if (slp) {
+            if (Number.isFinite(slp.players?.online)) realOnline = slp.players.online;
+            if (Number.isFinite(slp.players?.max)) realMax = slp.players.max;
+            realPlayers = []; // SLP doesn't return individual names
+            if (slp.version?.name) realVersion = slp.version.name;
+          }
+        }
+      }
+
       return {
         source: 'crafty', configured: true, state,
         online: state === 'online' ? realOnline : 0,
         maxPlayers: realMax,
-        players: state === 'online' ? players : [],
-        version: (state === 'online' && data.version && data.version !== 'False') ? String(data.version) : server.minecraftVersion,
+        players: state === 'online' ? realPlayers : [],
+        version: realVersion,
         loader: server.loader,
         updatedAt: new Date().toISOString(),
         metrics: {
