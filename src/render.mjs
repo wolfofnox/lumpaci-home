@@ -43,7 +43,15 @@ export function renderPage({ surface, page, config }) {
         statusEndpoint: isMinecraft ? '/api/mc/status' : '/api/homelab/status',
         serverListEndpoint: '/api/mc/servers',
         mcServers: config.minecraftServers.map((server) => ({ id: server.id, name: server.name, address: server.address, alternateAddress: server.alternateAddress, minecraftVersion: server.minecraftVersion, loader: server.loader, description: server.description, allowedClients: server.allowedClients })),
-      }
+      services: {
+        adminUrl: config.services.adminUrl,
+        snapotterUrl: config.services.snapotterUrl,
+        craftyUrl: config.services.craftyUrl,
+        adminProbeUrl: config.services.adminProbeUrl,
+        snapotterProbeUrl: config.services.snapotterProbeUrl,
+        craftyProbeUrl: config.services.craftyProbeUrl,
+      },
+    }
     : {
         surface: 'public',
         page: 'minecraft',
