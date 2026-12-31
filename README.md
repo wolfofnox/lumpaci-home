@@ -187,11 +187,11 @@ services:
       - /DATA/AppData/lumpaci-home:/app
     ports:
       # Public Minecraft listener → point Tailscale Funnel ONLY at 8081
-      - target: 8081
+      - "8081:8081"
         published: "8081"
         protocol: tcp
       # Private homelab listener → loopback only; do NOT expose via Funnel
-      - target: 8082
+      - "8082:8082"
         published: "8082"
         protocol: tcp
     extra_hosts:
@@ -219,7 +219,7 @@ services:
       SERVICE_ADMIN_PROBE_URL:
       SERVICE_SNAPOTTER_PROBE_URL:
       SERVICE_CRAFTY_PROBE_URL:
-      SERVICE_SAMBA_PROBE_HOST: 172.17.0.1
+      SERVICE_SAMBA_PROBE_HOST: host.docker.internal
       SERVICE_SAMBA_PROBE_PORT: 445
       MC_ADMIN_CONTACT: "@wolfofnox"
       MC_PUBLIC_SHOW_PLAYERS: false
