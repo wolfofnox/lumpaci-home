@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["servers"],
+  "properties": {
+    "servers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "address", "minecraftVersion"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "object", "properties": { "en": { "type": "string" }, "cs": { "type": "string" } } },
+          "address": { "type": "string", "minLength": 1 },
+          "alternateAddress": { "type": "string" },
+          "minecraftVersion": { "type": "string", "minLength": 1 },
+          "loader": { "type": "string" },
+          "craftyServerId": { "type": "string", "description": "Private Crafty server identifier. Never returned to browsers." },
+          "allowedClients": { "type": "array", "items": { "type": "string", "enum": ["vanilla", "recommended", "performance", "full"] } },
+          "mods": { "type": "array", "items": { "type": "object" } },
+          "datapacks": { "type": "array", "items": { "type": "object" } }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

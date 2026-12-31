@@ -1,0 +1,146 @@
+# ZimaOS app package for the lumpacivagabundus homepage.
+# This compose defines two services:
+#   lumpaci-init  – init container that downloads source from GitHub and
+#                   creates a default .env if missing.
+#   lumpaci-home  – the actual Node.js homepage container.
+# Both services share a host path volume so that files persisted under
+# /DATA/AppData/lumpaci-home are available to both containers and to the
+# ZimaOS file‑manager.
+#
+# Before first use:
+#   1. Push the lumpaci-home/ folder to a GitHub repository
+#      (e.g. https://github.com/USER/REPO.git), private is fine.
+#   2. The init container clones from the repo URL (default branch).
+#   3. After the first start, set CRAFTY_URL/CRAFTY_TOKEN etc. via the
+#      compose `environment:` block (no .env file edit needed).
+# The repo is now set to https://github.com/wolfofnox/lumpaci-home.git.
+#
+# Tailscale networking (unchanged from other deployments):
+#   – Funnel only port 8081 (public Minecraft page).
+#   – Port 8082 stays bound to 127.0.0.1; expose it only via your
+#     Tailscale Serve / OpenResty / Nginx Proxy Manager configuration on the host.
+
+name: lumpaci-home
+
+x-casaos:
+  id: com.lumpacivagabundus.homepage
+  main: lumpaci-home
+  index: /
+  port_map: "8081"
+  scheme: http
+  icon: https://raw.githubusercontent.com/wolfofnox/lumpaci-home/main/public/favicon.svg
+  title:
+    en_US: lumpacivagabundus Homepage
+  tagline:
+    en_US: Minecraft server page (public) + homelab dashboard (tailnet only)
+  description:
+    en_US: >-
+      Dual‑surface homepage. The public surface serves the Minecraft server
+      page and is safe to expose via Tailscale Funnel. The private surface
+      is a tailnet‑only homelab dashboard with service status.
+  author: lumpacivagabundus
+  developer: lumpacivagabundus
+  category: Home
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.0"
+  update_at: "2026-12-29"
+  release_notes:
+    en_US: Initial ZimaOS app package.
+  tips:
+    before_install:
+      en_US: >-
+        The init container will download the source from GitHub (or use
+        existing files under /DATA/AppData/lumpaci-home). After the first
+        start, set your Crafty credentials via the compose `environment:`
+        block (e.g. CRAFTY_URL, CRAFTY_TOKEN) in the yml editor.
+
+services:
+
+  # ── Init container ──────────────────────────────────────────────────
+  lumpaci-init:
+    image: alpine/git:latest
+    restart: "no"
+    # alpine/git's default entrypoint is `git`; override it so the command
+    # below runs as a plain shell script instead of `git sh -c ...`.
+    entrypoint: ["sh", "-c"]
+    volumes:
+      - /DATA/AppData/lumpaci-home:/app
+    command:
+      - |
+        set -e
+        # Always re-pull the latest source from GitHub.
+        echo "Downloading source …"
+        # Stash local config overrides so the fresh copy does not clobber them.
+        if [ -f /app/.env ]; then cp /app/.env /tmp/env.bak; fi
+        if [ -f /app/config/servers.json ]; then cp /app/config/servers.json /tmp/servers.bak; fi
+        git clone --depth 1 https://github.com/wolfofnox/lumpaci-home.git /tmp/app-src
+        cp -r /tmp/app-src/. /app/
+        rm -rf /tmp/app-src
+        # Restore local config overrides (only if they existed before).
+        if [ -f /tmp/env.bak ]; then cp /tmp/env.bak /app/.env; fi
+        if [ -f /tmp/servers.bak ]; then cp /tmp/servers.bak /app/config/servers.json; fi
+        # Create config only if still missing (first install).
+        if [ ! -f /app/.env ]; then
+          cp /app/.env.example /app/.env
+          echo "Created default .env (edit it or set compose env vars)."
+        fi
+        echo "Init complete – source updated, config preserved."
+    # Do NOT restart this container after it finishes
+
+  # ── Main homepage container ─────────────────────────────────────────
+  lumpaci-home:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /app
+    depends_on:
+      lumpaci-init:
+        condition: service_completed_successfully
+    command: ["node", "src/server.mjs"]
+    volumes:
+      - /DATA/AppData/lumpaci-home:/app
+    ports:
+      # Public Minecraft listener → point Tailscale Funnel ONLY at 8081
+      - target: 8081
+        published: "8081"
+        protocol: tcp
+      # Private homelab listener → loopback only; do NOT expose via Funnel
+      - target: 8082
+        published: "8082"
+        protocol: tcp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Environment variables are set via docker compose `environment:` below.
+    # Override any of these in the ZimaOS yml editor (no .env file edit needed).
+    environment:
+      SITE_NAME: lumpacivagabundus
+      DEFAULT_LANG: en
+      PUBLIC_HOST: 0.0.0.0
+      PUBLIC_PORT: 8081
+      # Keep PRIVATE_HOST 0.0.0.0 here: the host-side ports block below already binds
+      # 8082 to 127.0.0.1 on the host. Binding to container-internal loopback would
+      # break the Docker port forward.
+      PRIVATE_HOST: 0.0.0.0
+      PRIVATE_PORT: 8082
+      ALLOW_INSECURE_TLS: false
+      CRAFTY_URL:
+      CRAFTY_TOKEN:
+      CRAFTY_LINK_URL: https://crafty.internal
+      # Service URLs shown as links (browser-facing, tailnet names)
+      SERVICE_ADMIN_URL: https://panel.internal
+      SERVICE_SNAPOTTER_URL: https://snapotter.internal
+      # Optional probe URLs (server-side health checks; leave empty to reuse the URL above)
+      SERVICE_ADMIN_PROBE_URL:
+      SERVICE_SNAPOTTER_PROBE_URL:
+      SERVICE_CRAFTY_PROBE_URL:
+      # Samba/file-sharing probe: TCP connect check against the ZimaOS host.
+      # 172.17.0.1 is the Docker bridge gateway (the host running Samba).
+      # Leave SERVICE_SAMBA_PROBE_HOST empty to hide the status dot.
+      SERVICE_SAMBA_PROBE_HOST: 172.17.0.1
+      SERVICE_SAMBA_PROBE_PORT: 445
+      MC_ADMIN_CONTACT: "@wolfofnox"
+      MC_PUBLIC_SHOW_PLAYERS: false
+      MC_SERVERS_FILE: /app/config/servers.json
+      STATUS_CACHE_TTL_MS: 15000
+      PROBE_TIMEOUT_MS: 3000
