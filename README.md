@@ -187,11 +187,11 @@ services:
       - /DATA/AppData/lumpaci-home:/app
     ports:
       # Public Minecraft listener → point Tailscale Funnel ONLY at 8081
-      - target: 8081
+      - "8081:8081"
         published: "8081"
         protocol: tcp
       # Private homelab listener → loopback only; do NOT expose via Funnel
-      - target: 8082
+      - "8082:8082"
         published: "8082"
         protocol: tcp
     extra_hosts:
@@ -219,7 +219,7 @@ services:
       SERVICE_ADMIN_PROBE_URL:
       SERVICE_SNAPOTTER_PROBE_URL:
       SERVICE_CRAFTY_PROBE_URL:
-      SERVICE_SAMBA_PROBE_HOST: 172.17.0.1
+      SERVICE_SAMBA_PROBE_HOST: host.docker.internal
       SERVICE_SAMBA_PROBE_PORT: 445
       MC_ADMIN_CONTACT: "@wolfofnox"
       MC_PUBLIC_SHOW_PLAYERS: false
@@ -235,7 +235,7 @@ After install:
    - Crafty: `CRAFTY_URL`, `CRAFTY_TOKEN`, `CRAFTY_LINK_URL` (link shown in the dashboard).
    - Service URLs (links shown in the dashboard): `SERVICE_ADMIN_URL`, `SERVICE_SNAPOTTER_URL`.
    - Optional probe URLs (server-side health checks; leave empty to reuse the link URL): `SERVICE_ADMIN_PROBE_URL`, `SERVICE_SNAPOTTER_PROBE_URL`, `SERVICE_CRAFTY_PROBE_URL`.
-   - File sharing (Samba) probe: `SERVICE_SAMBA_PROBE_HOST` (default `172.17.0.1`, the Docker bridge gateway where ZimaOS runs Samba) and `SERVICE_SAMBA_PROBE_PORT` (default `445`). It performs a TCP connect check — green when the share accepts connections. Leave the host empty to hide the status dot on the File sharing tab.
+   - File sharing (Samba) probe: `SERVICE_SAMBA_PROBE_HOST` (default `host.docker.internal`, mapped to the host gateway via `extra_hosts` in the compose) and `SERVICE_SAMBA_PROBE_PORT` (default `445`). It performs a TCP connect check — green when the share accepts connections. Works out of the box without env var overrides; set only if ZimaOS rejects custom overrides.
    - Minecraft: `MC_ADMIN_CONTACT`, `MC_PUBLIC_SHOW_PLAYERS`, `MC_SERVERS_FILE`.
    - Tuning: `STATUS_CACHE_TTL_MS`, `PROBE_TIMEOUT_MS`.
    The init container also backs up/restores these on re-runs.
