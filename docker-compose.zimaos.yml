@@ -102,9 +102,13 @@ services:
       - /DATA/AppData/lumpaci-home:/app
     ports:
       # Public Minecraft listener → point Tailscale Funnel ONLY at 8081
-      - "8081:8081"
+      - target: 8081
+        published: "8081"
+        protocol: tcp
       # Private homelab listener → loopback only; do NOT expose via Funnel
-      - "8082:8082"
+      - target: 8082
+        published: "8082"
+        protocol: tcp
     extra_hosts:
       - "host.docker.internal:host-gateway"
     # Environment variables are set via docker compose `environment:` below.
@@ -130,10 +134,6 @@ services:
       SERVICE_ADMIN_PROBE_URL:
       SERVICE_SNAPOTTER_PROBE_URL:
       SERVICE_CRAFTY_PROBE_URL:
-      # Samba/file-sharing probe: TCP connect check against the ZimaOS host.
-      # host.docker.internal is mapped to the host gateway via extra_hosts above.
-      SERVICE_SAMBA_PROBE_HOST: host.docker.internal
-      SERVICE_SAMBA_PROBE_PORT: 445
       MC_ADMIN_CONTACT: "@wolfofnox"
       MC_PUBLIC_SHOW_PLAYERS: false
       MC_SERVERS_FILE: /app/config/servers.json
